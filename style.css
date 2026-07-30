@@ -869,6 +869,77 @@ small {
   transform: translateY(-1px);
 }
 
+.contact-cta {
+  position: relative;
+}
+
+.email-popup {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+  transform: translate(-50%, -6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.email-popup:not([hidden]) {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.email-popup::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.email-popup-address {
+  color: #1c1c1c;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.email-popup-address:hover {
+  text-decoration: underline;
+}
+
+.email-copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #143f3a;
+  background: #eef4f2;
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.email-copy-button:hover {
+  background: #dce9e6;
+}
+
+.email-copy-button.copied {
+  color: #fff;
+  background: #2f9e63;
+}
+
 .teaching-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

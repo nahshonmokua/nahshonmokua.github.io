@@ -11,6 +11,10 @@ const searchCount = document.getElementById('search-count');
 const closeSearchButton = searchModal?.querySelector('.close-button');
 const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
 const sections = Array.from(document.querySelectorAll('main section[id]'));
+const emailTrigger = document.getElementById('email-trigger');
+const emailPopup = document.getElementById('email-popup');
+const emailCopyButton = emailPopup?.querySelector('.email-copy-button');
+const emailAddressLink = emailPopup?.querySelector('.email-popup-address');
 
 function getInitialTheme() {
   const saved = localStorage.getItem(THEME_KEY);
@@ -136,4 +140,51 @@ document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
   closeMenu();
   closeSearch();
+  closeEmailPopup();
+});
+
+let copyResetTimer;
+
+function closeEmailPopup() {
+  if (!emailPopup || emailPopup.hidden) return;
+  emailPopup.hidden = true;
+  emailTrigger?.setAttribute('aria-expanded', 'false');
+}
+
+emailTrigger?.addEventListener('click', () => {
+  if (!emailPopup) return;
+  const willOpen = emailPopup.hidden;
+  emailPopup.hidden = !willOpen;
+  emailTrigger.setAttribute('aria-expanded', String(willOpen));
+});
+
+document.addEventListener('click', (event) => {
+  if (!emailPopup || emailPopup.hidden) return;
+  if (event.target.closest('#email-popup') || event.target.closest('#email-trigger')) return;
+  closeEmailPopup();
+});
+
+emailCopyButton?.addEventListener('click', async () => {
+  const address = emailAddressLink?.textContent.trim();
+  if (!address) return;
+
+  try {
+    await navigator.clipboard.writeText(address);
+  } catch {
+    return;
+  }
+
+  const icon = emailCopyButton.querySelector('i');
+  clearTimeout(copyResetTimer);
+  emailCopyButton.classList.add('copied');
+  icon?.classList.replace('fa-regular', 'fa-solid');
+  icon?.classList.replace('fa-copy', 'fa-check');
+  emailCopyButton.setAttribute('aria-label', 'Copied!');
+
+  copyResetTimer = setTimeout(() => {
+    emailCopyButton.classList.remove('copied');
+    icon?.classList.replace('fa-check', 'fa-copy');
+    icon?.classList.replace('fa-solid', 'fa-regular');
+    emailCopyButton.setAttribute('aria-label', 'Copy email address');
+  }, 1600);
 });

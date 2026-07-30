@@ -2,9 +2,17 @@
     <div class="contact-panel">
         <h2>Let&rsquo;s connect!</h2>
         <p>Let&rsquo;s connect and explore how we can collaborate to create impactful and sustainable technological solutions.</p>
-        <a href="mailto:nahshon.obiri@uni-siegen.de" class="contact-button">
-            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-            Send Email
-        </a>
+        <div class="contact-cta">
+            <button type="button" id="email-trigger" class="contact-button" aria-haspopup="true" aria-expanded="false" aria-controls="email-popup">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                Send Email
+            </button>
+            <div id="email-popup" class="email-popup" role="dialog" aria-label="Email address" hidden>
+                <a href="mailto:nahshon.obiri@uni-siegen.de" class="email-popup-address">nahshon.obiri@uni-siegen.de</a>
+                <button type="button" class="email-copy-button" aria-label="Copy email address">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
     </div>
 </section>
