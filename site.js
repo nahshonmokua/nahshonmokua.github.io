@@ -15,6 +15,7 @@ const emailTrigger = document.getElementById('email-trigger');
 const emailPopup = document.getElementById('email-popup');
 const emailCopyButton = emailPopup?.querySelector('.email-copy-button');
 const emailAddressLink = emailPopup?.querySelector('.email-popup-address');
+const backToTopButton = document.getElementById('back-to-top');
 
 function getInitialTheme() {
   const saved = localStorage.getItem(THEME_KEY);
@@ -81,6 +82,19 @@ function setActiveNav() {
 window.addEventListener('scroll', setActiveNav, { passive: true });
 window.addEventListener('resize', setActiveNav);
 setActiveNav();
+
+function updateBackToTop() {
+  backToTopButton?.classList.toggle('is-visible', window.scrollY > window.innerHeight);
+}
+
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+window.addEventListener('resize', updateBackToTop);
+updateBackToTop();
+
+// No explicit behavior: follows the CSS scroll-behavior, so reduced-motion users jump instantly.
+backToTopButton?.addEventListener('click', () => {
+  window.scrollTo({ top: 0 });
+});
 
 const searchableSections = sections.map((section) => {
   const heading = section.querySelector('h2')?.textContent.trim() || section.id;
